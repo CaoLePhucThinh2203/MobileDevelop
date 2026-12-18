@@ -2,7 +2,6 @@
 
 - **Họ tên:** Cao Le Phuc Thinh
 - **MSSV:** 24090024
-- **Video demo:** <!-- TODO: dán link video -->
 
 Ứng dụng **Smart Calculator** viết bằng **Kotlin + Jetpack Compose**. Người dùng nhập hai số, chọn phép toán (+, −, ×, ÷) và bấm **Calculate**. Mỗi phép tính hợp lệ được lưu vào lịch sử, có thể xem chi tiết, dùng lại (Reuse), xóa, chia sẻ, tìm kiếm và sắp xếp. App gồm 3 màn hình: **Calculator**, **History** và **Detail**, chuyển qua lại bằng Navigation Compose.
 
