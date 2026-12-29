@@ -201,7 +201,7 @@ Error: Gradle task assembleDebug failed with exit code 1
 
 **1. Framework nào dễ cài đặt nhất và dễ lập trình nhất?**
 
-<!-- TODO: trả lời theo trải nghiệm của bạn. Gợi ý: Compose dễ cài nhất (dùng lại môi trường Lab 01); React Native/Flutter dễ lập trình vì có Hot Reload / Fast Refresh và code UI ngắn gọn. -->
+Dễ lập trình nhất với em là Flutter. Giao diện được ghép từ các widget, setState() đơn giản
 
 **2. Bạn gặp lỗi gì và đã khắc phục như thế nào?**
 
@@ -209,11 +209,19 @@ Xem chi tiết ở [mục 2](#2-lỗi-gặp-phải-và-cách-khắc-phục). L�
 
 **3. Bạn chọn framework nào cho đồ án cuối kỳ? Vì sao?**
 
-<!-- TODO: lựa chọn của bạn và lý do -->
+Em chọn Flutter
+Vì:
++ Một bộ code chạy được cả Android, iOS và Web.
++ Bộ widget Material có sẵn, đẹp.
 
 ---
 
-## 4. Thử thách tự chọn
+## 4. Thử thách tự chọnEm chọn Flutter, vì:
+
+Một bộ code chạy được cả Android, iOS và Web, phù hợp nếu đồ án cần demo trên nhiều thiết bị.
+Hot Reload giúp thử giao diện nhanh, tiết kiệm thời gian khi phải chỉnh nhiều màn hình.
+Em đã dùng Flutter làm lại Smart Calculator ở Lab 4 với đầy đủ điều hướng, danh sách và chia sẻ, nên đã quen cách tổ chức project.
+Bộ widget Material có sẵn đủ đẹp, ít phải tự thiết kế lại.
 
 Đã làm 2 thử thách, áp dụng cho cả 3 project:
 
