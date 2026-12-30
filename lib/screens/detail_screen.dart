@@ -7,7 +7,6 @@ import '../state/calculator_store.dart';
 import '../widgets/app_header.dart';
 import '../widgets/confirm_dialog.dart';
 
-/// Hành động màn Detail trả về cho màn đã mở nó (qua Navigator.pop).
 enum DetailAction { reuse, delete }
 
 class DetailResult {
@@ -16,7 +15,6 @@ class DetailResult {
   final Calculation item;
 }
 
-/// Trang tài liệu của từng phép toán, mở bằng trình duyệt.
 const referenceUrls = {
   Operation.add: 'https://en.wikipedia.org/wiki/Addition',
   Operation.subtract: 'https://en.wikipedia.org/wiki/Subtraction',
@@ -28,7 +26,7 @@ class DetailScreen extends StatelessWidget {
   const DetailScreen({super.key, required this.store, required this.id});
 
   final CalculatorStore store;
-  final int id; // chỉ nhận ID, rồi tra bản ghi thật trong store
+  final int id;
 
   void _toast(BuildContext context, String text) {
     ScaffoldMessenger.of(context)
@@ -86,12 +84,10 @@ class DetailScreen extends StatelessWidget {
           ? const Center(child: Text('Phép tính này không còn tồn tại'))
           : Column(
               children: [
-                // Vùng nội dung: cuộn được, chiếm hết phần còn lại
                 Expanded(
                   child: ListView(
                     padding: const EdgeInsets.all(16),
                     children: [
-                      // Khối lớn: phép tính + kết quả
                       Container(
                         padding: const EdgeInsets.symmetric(
                           horizontal: 16,
@@ -125,7 +121,6 @@ class DetailScreen extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(height: 12),
-                      // Các dòng thông tin
                       _InfoRow('First number', formatNumber(item.numberA)),
                       _InfoRow('Second number', formatNumber(item.numberB)),
                       _InfoRow(
@@ -142,7 +137,6 @@ class DetailScreen extends StatelessWidget {
                   ),
                 ),
 
-                // Footer: 3 nút kéo dài ngang
                 SafeArea(
                   top: false,
                   child: Padding(
@@ -213,7 +207,7 @@ class _InfoRow extends StatelessWidget {
   final String label;
   final String value;
   final bool showDivider;
-  final VoidCallback? onTap; // có onTap thì hiện icon mở link và tô xanh
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -227,7 +221,6 @@ class _InfoRow extends StatelessWidget {
               children: [
                 Text(label, style: const TextStyle(fontSize: 16)),
                 const SizedBox(width: 12),
-                // Giá trị nằm sát bên phải, dài quá thì tự xuống dòng
                 Expanded(
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.end,

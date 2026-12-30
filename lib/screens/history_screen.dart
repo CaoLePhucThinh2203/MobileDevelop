@@ -7,7 +7,6 @@ import '../widgets/calculation_tile.dart';
 import '../widgets/confirm_dialog.dart';
 import 'detail_screen.dart';
 
-/// Các kiểu sắp xếp (Task 7).
 enum SortOrder {
   newest('Mới nhất'),
   oldest('Cũ nhất'),
@@ -30,7 +29,6 @@ class _HistoryScreenState extends State<HistoryScreen> {
   String _query = '';
   SortOrder _sort = SortOrder.newest;
 
-  // Lọc rồi sắp xếp trên bản sao, không đổi dữ liệu gốc (Task 7)
   List<Calculation> _shown(List<Calculation> items) {
     final q = _query.trim().toLowerCase();
     final list = q.isEmpty
@@ -62,11 +60,11 @@ class _HistoryScreenState extends State<HistoryScreen> {
         builder: (_) => DetailScreen(store: widget.store, id: item.id),
       ),
     );
-    if (result == null || !mounted) return; // bấm Back: không làm gì
+    if (result == null || !mounted) return;
     if (result.action == DetailAction.delete) {
-      widget.store.delete(result.item.id); // ở lại màn History
+      widget.store.delete(result.item.id);
     } else {
-      Navigator.pop(context, result); // Reuse: chuyển tiếp về Calculator
+      Navigator.pop(context, result);
     }
   }
 
@@ -92,7 +90,6 @@ class _HistoryScreenState extends State<HistoryScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: const AppHeader(subtitle: 'HistoryActivity'),
-      // ListenableBuilder: store đổi (thêm/xóa) thì phần này tự vẽ lại
       body: ListenableBuilder(
         listenable: widget.store,
         builder: (context, _) {
@@ -104,7 +101,6 @@ class _HistoryScreenState extends State<HistoryScreen> {
               padding: const EdgeInsets.all(16),
               child: Column(
                 children: [
-                  // Dòng tiêu đề
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
@@ -126,7 +122,6 @@ class _HistoryScreenState extends State<HistoryScreen> {
                   ),
                   const SizedBox(height: 12),
 
-                  // Tìm kiếm và sắp xếp
                   Row(
                     children: [
                       Expanded(
@@ -151,7 +146,6 @@ class _HistoryScreenState extends State<HistoryScreen> {
                   ),
                   const SizedBox(height: 12),
 
-                  // Danh sách: ListView.builder theo dữ liệu động
                   Expanded(
                     child: items.isEmpty
                         ? const Center(child: Text('Chưa có phép tính nào'))
@@ -172,7 +166,6 @@ class _HistoryScreenState extends State<HistoryScreen> {
                   ),
                   const SizedBox(height: 12),
 
-                  // Clear History
                   ElevatedButton(
                     onPressed: items.isEmpty ? null : _confirmClear,
                     style: ElevatedButton.styleFrom(

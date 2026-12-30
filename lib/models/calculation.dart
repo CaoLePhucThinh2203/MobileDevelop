@@ -1,4 +1,3 @@
-/// Các phép toán được hỗ trợ (dữ liệu tĩnh của app).
 enum Operation {
   add('+', 'Addition'),
   subtract('−', 'Subtraction'),
@@ -11,7 +10,6 @@ enum Operation {
   final String label;
 }
 
-/// Một bản ghi phép tính. Số lưu dạng double, chỉ định dạng khi hiển thị.
 class Calculation {
   const Calculation({
     required this.id,
@@ -33,7 +31,6 @@ class Calculation {
       '${formatNumber(numberA)} ${operation.symbol} ${formatNumber(numberB)}';
 }
 
-/// 15.0 -> "15", 2.5 -> "2.5", 0.1 + 0.2 -> "0.3"
 String formatNumber(double d) {
   if (d == d.roundToDouble() && d.abs() < 1e15) return d.toStringAsFixed(0);
   return d
@@ -42,7 +39,6 @@ String formatNumber(double d) {
       .replaceFirst(RegExp(r'\.$'), '');
 }
 
-/// DateTime -> "09:30 28/12/2026"
 String formatTime(DateTime t) {
   String two(int n) => n.toString().padLeft(2, '0');
   return '${two(t.hour)}:${two(t.minute)} ${two(t.day)}/${two(t.month)}/${t.year}';

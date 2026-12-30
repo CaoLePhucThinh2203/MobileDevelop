@@ -2,7 +2,6 @@ import 'package:flutter/foundation.dart';
 
 import '../models/calculation.dart';
 
-/// Kết quả của một lần bấm Calculate: thành công (có bản ghi) hoặc lỗi.
 sealed class CalcOutcome {
   const CalcOutcome();
 }
@@ -17,11 +16,8 @@ class CalcError extends CalcOutcome {
   final String message;
 }
 
-/// Giữ lịch sử cho cả app (giống CalculatorViewModel ở Lab 3).
-/// Đây là nguồn dữ liệu DUY NHẤT; mỗi lần đổi sẽ gọi notifyListeners()
-/// để mọi màn đang nghe (ListenableBuilder) tự vẽ lại.
 class CalculatorStore extends ChangeNotifier {
-  List<Calculation> _history = const []; // mới nhất đứng đầu
+  List<Calculation> _history = const [];
   int _nextId = 1;
 
   List<Calculation> get history => _history;
@@ -32,7 +28,6 @@ class CalculatorStore extends ChangeNotifier {
     }
     final a = double.tryParse(aText.trim().replaceAll(',', '.'));
     final b = double.tryParse(bText.trim().replaceAll(',', '.'));
-    // double.tryParse("Infinity") / ("NaN") vẫn ra số, nên phải kiểm tra isFinite
     if (a == null || b == null || !a.isFinite || !b.isFinite) {
       return const CalcError('Số không hợp lệ');
     }

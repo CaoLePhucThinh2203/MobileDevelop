@@ -1,10 +1,8 @@
 import 'package:flutter/material.dart';
 
-// Hai màu xanh nước biển dùng chung cho cả app (giống Lab 3)
 const appBlue = Color(0xFF1E88E5);
 const appBlueDark = Color(0xFF0D47A1);
 
-/// Thanh tiêu đề xanh dùng chung, dòng phụ đổi theo màn hình.
 class AppHeader extends StatelessWidget implements PreferredSizeWidget {
   const AppHeader({super.key, required this.subtitle});
 

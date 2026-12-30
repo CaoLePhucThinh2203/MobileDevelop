@@ -3,8 +3,6 @@ import 'package:flutter/material.dart';
 import '../models/calculation.dart';
 import 'app_header.dart';
 
-/// Một dòng lịch sử tùy chỉnh (giống CalculationRow ở Lab 3):
-/// trái là dấu phép toán, giữa là phép tính + thời gian, phải là kết quả.
 class CalculationTile extends StatelessWidget {
   const CalculationTile({
     super.key,
@@ -30,7 +28,6 @@ class CalculationTile extends StatelessWidget {
           padding: const EdgeInsets.all(12),
           child: Row(
             children: [
-              // Trái: dấu phép toán
               Container(
                 width: 44,
                 height: 44,
@@ -49,7 +46,6 @@ class CalculationTile extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 12),
-              // Giữa: 2 dòng (phép tính, thời gian)
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -68,7 +64,6 @@ class CalculationTile extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 12),
-              // Phải: kết quả
               ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: 120),
                 child: Text(

@@ -30,7 +30,6 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
     super.dispose();
   }
 
-  /// Ẩn bàn phím (bỏ con trỏ khỏi ô nhập).
   void _hideKeyboard() => FocusManager.instance.primaryFocus?.unfocus();
 
   void _calculate() {
@@ -52,7 +51,6 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
     });
   }
 
-  /// Reset chỉ xóa ô nhập và kết quả, KHÔNG xóa lịch sử.
   void _resetInputs() {
     setState(() {
       _inputA.clear();
@@ -62,7 +60,6 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
     });
   }
 
-  // ----- Điều hướng: await Navigator.push để nhận kết quả trả về -----
   Future<void> _openHistory() async {
     _hideKeyboard();
     final result = await Navigator.push<DetailResult>(
@@ -91,7 +88,6 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
       case DetailAction.delete:
         widget.store.delete(item.id);
       case DetailAction.reuse:
-        // Reuse: điền lại ô nhập và phép toán, KHÔNG thêm bản ghi mới
         setState(() {
           _inputA.text = formatNumber(item.numberA);
           _inputB.text = formatNumber(item.numberB);
@@ -114,16 +110,13 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
             child: ListView(
               padding: const EdgeInsets.all(16),
               children: [
-                // 1. First number
                 const _Label('First number'),
                 _NumberField(controller: _inputA),
 
-                // 2. Second number
                 const SizedBox(height: 12),
                 const _Label('Second number'),
                 _NumberField(controller: _inputB),
 
-                // 3. Bốn ô phép toán
                 const SizedBox(height: 12),
                 Row(
                   children: [
@@ -140,7 +133,6 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
                   ],
                 ),
 
-                // 4. Calculate
                 const SizedBox(height: 8),
                 ElevatedButton(
                   onPressed: _calculate,
@@ -155,7 +147,6 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
                   ),
                 ),
 
-                // 5. Ô kết quả: 2 dòng
                 const SizedBox(height: 8),
                 Container(
                   padding: const EdgeInsets.all(16),
@@ -185,7 +176,6 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
                   ),
                 ),
 
-                // 6. Lịch sử gần đây: ListView.builder theo dữ liệu động (Task 3)
                 const SizedBox(height: 8),
                 _Section(
                   title: 'History',
@@ -207,7 +197,7 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
                           child: CalculationTile(
                             item: recent[i],
                             onTap: () =>
-                                _openDetail(recent[i]), // Calculator → Detail
+                                _openDetail(recent[i]),
                           ),
                         ),
                       );
@@ -215,7 +205,6 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
                   ),
                 ),
 
-                // 7. Phép toán được hỗ trợ: ListView(children:) cố định (Task 3)
                 const SizedBox(height: 8),
                 _Section(
                   title: 'Supported operations',
@@ -249,7 +238,6 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
             ),
           ),
 
-          // Footer: Reset và View History
           SafeArea(
             top: false,
             child: Padding(
@@ -308,7 +296,6 @@ class _NumberField extends StatelessWidget {
         signed: true,
         decimal: true,
       ),
-      // Chỉ cho gõ chữ số, dấu trừ, dấu chấm, dấu phẩy
       inputFormatters: [
         FilteringTextInputFormatter.allow(RegExp(r'[0-9.,\-]')),
       ],
@@ -354,7 +341,6 @@ class _OperationBox extends StatelessWidget {
   }
 }
 
-/// Khung viền bo góc có tiêu đề, chiều cao cố định, danh sách bên trong tự cuộn.
 class _Section extends StatelessWidget {
   const _Section({
     required this.title,

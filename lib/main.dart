@@ -5,7 +5,6 @@ import 'state/calculator_store.dart';
 import 'widgets/app_header.dart';
 
 void main() {
-  // Tạo DUY NHẤT một store ở gốc app, dùng chung cho cả 3 màn hình
   runApp(SmartCalculatorApp(store: CalculatorStore()));
 }
 

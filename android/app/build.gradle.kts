@@ -7,7 +7,6 @@ plugins {
 android {
     namespace = "com.example.lab41_calculator_flutter"
     compileSdk = flutter.compileSdkVersion
-    // Dùng NDK 30 đã cài trên máy (Flutter mặc định đòi 28.2.13676358)
     ndkVersion = "30.0.16248370"
 
     compileOptions {

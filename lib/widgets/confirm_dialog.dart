@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-/// Hộp thoại xác nhận. Trả về true nếu người dùng bấm nút xác nhận.
 Future<bool> showConfirmDialog(
   BuildContext context, {
   required String title,
@@ -24,5 +23,5 @@ Future<bool> showConfirmDialog(
       ],
     ),
   );
-  return ok ?? false; // bấm ra ngoài hộp thoại = không xác nhận
+  return ok ?? false;
 }

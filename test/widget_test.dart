@@ -4,7 +4,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:lab41_calculator_flutter/main.dart';
 import 'package:lab41_calculator_flutter/state/calculator_store.dart';
 
-// Các ca kiểm thử trong mục 8 của đề
 Future<void> calc(WidgetTester t, String a, String op, String b) async {
   await t.enterText(find.byType(TextField).at(0), a);
   await t.enterText(find.byType(TextField).at(1), b);
@@ -37,19 +36,16 @@ void main() {
     expect(find.text('Số không hợp lệ'), findsOneWidget);
     await calc(t, '10', '÷', '0');
     expect(find.text('Không thể chia cho 0'), findsOneWidget);
-    expect(store.history.length, 5); // lỗi thì không thêm bản ghi
+    expect(store.history.length, 5);
 
-    // Reset giữ lịch sử
     await t.tap(find.text('Reset'));
     await t.pump();
     expect(store.history.length, 5);
 
-    // Calculator → History: đủ 5 bản ghi
     await t.tap(find.text('View History'));
     await t.pumpAndSettle();
     expect(find.text('5 records'), findsOneWidget);
 
-    // History → Detail → Delete (xác nhận) → quay lại History còn 4
     await t.tap(find.text('10 × 5'));
     await t.pumpAndSettle();
     expect(find.text('DetailActivity'), findsOneWidget);
@@ -60,7 +56,6 @@ void main() {
     expect(find.text('HistoryActivity'), findsOneWidget);
     expect(find.text('4 records'), findsOneWidget);
 
-    // History → Detail → Reuse → về Calculator, ô nhập được điền lại
     await t.tap(find.text('-3 + 1.5'));
     await t.pumpAndSettle();
     await t.tap(find.text('Reuse calculation'));
@@ -68,6 +63,6 @@ void main() {
     expect(find.text('MainActivity'), findsOneWidget);
     final a = t.widget<TextField>(find.byType(TextField).at(0));
     expect(a.controller!.text, '-3');
-    expect(store.history.length, 4); // Reuse không thêm bản ghi
+    expect(store.history.length, 4);
   });
 }
