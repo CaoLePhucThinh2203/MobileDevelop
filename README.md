@@ -1,8 +1,6 @@
 # Mobile Develop
 
-Bài làm các buổi thực hành môn **Lập trình di động**.
-
-- **Họ tên:** Cao Le Phuc Thinh
+- **Họ tên:** Cao Lê Phúc Thịnh
 - **MSSV:** 24090024
 
 | Lab | Nội dung | Công nghệ | Thư mục |
