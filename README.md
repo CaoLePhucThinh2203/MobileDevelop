@@ -3,7 +3,7 @@
 - **Họ tên:** Cao Le Phuc Thinh
 - **MSSV:** 24090024
 
-Ứng dụng **Smart Calculator** viết bằng **Dart + Flutter**. Đây là bản làm lại của Lab 3.2 (Jetpack Compose), giữ nguyên giao diện và chức năng nhưng dùng framework đa nền tảng. Người dùng nhập hai số, chọn phép toán (+, −, ×, ÷) và bấm **Calculate**. Mỗi phép tính hợp lệ được lưu vào lịch sử. Từ lịch sử có thể xem chi tiết, dùng lại (Reuse), xóa, chia sẻ, tìm kiếm và sắp xếp. App có 3 màn hình **Calculator**, **History** và **Detail**, chuyển qua lại bằng `Navigator`.
+Ứng dụng **Smart Calculator** viết bằng **Dart + Flutter**. Đây là bản dựa trên của Lab 3.2 (Jetpack Compose), giữ nguyên giao diện và chức năng nhưng dùng framework đa nền tảng. Người dùng nhập hai số, chọn phép toán (+, −, ×, ÷) và bấm **Calculate**. Mỗi phép tính hợp lệ được lưu vào lịch sử. Từ lịch sử có thể xem chi tiết, dùng lại (Reuse), xóa, chia sẻ, tìm kiếm và sắp xếp. App có 3 màn hình **Calculator**, **History** và **Detail**, chuyển qua lại bằng `Navigator`.
 
 | Yêu cầu của đề | Có trong ứng dụng | Mục |
 |---|---|---|
