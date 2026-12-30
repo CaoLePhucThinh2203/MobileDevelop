@@ -1,0 +1,7 @@
+# Tài liệu đề bài và video, không đưa lên GitHub
+*.pdf
+*.mp4
+
+# Android Studio / IntelliJ
+.idea/
+*.iml
