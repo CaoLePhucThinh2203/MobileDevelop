@@ -6,10 +6,8 @@ import android.content.Intent
 import android.net.Uri
 import android.widget.Toast
 
-/** Mở ứng dụng ngoài bằng dữ liệu thật của liên hệ. Không có app phù hợp thì báo Toast, không crash. */
 object ExternalApps {
 
-    /** Mở trình quay số (ACTION_DIAL), không tự gọi nên không cần quyền CALL_PHONE. */
     fun dial(context: Context, phone: String) = start(
         context,
         Intent(Intent.ACTION_DIAL, Uri.fromParts("tel", phone, null)),

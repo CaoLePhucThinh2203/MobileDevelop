@@ -45,7 +45,6 @@ fun MainScreen(
     onOpenDetail: (Int) -> Unit,
     onAddContact: () -> Unit
 ) {
-    // Quan sát LiveData: Room báo thay đổi -> ViewModel -> Compose tự vẽ lại danh sách
     val contacts by viewModel.contacts.observeAsState(emptyList())
     val total by viewModel.totalCount.observeAsState(0)
     val query by viewModel.searchQuery.observeAsState("")
@@ -118,7 +117,6 @@ fun MainScreen(
                 }
             } else {
                 LazyColumn(Modifier.fillMaxSize()) {
-                    // key ổn định theo id để Compose không vẽ nhầm dòng khi danh sách thay đổi
                     items(contacts, key = { it.id }) { contact ->
                         ContactItem(
                             contact = contact,

@@ -7,10 +7,6 @@ import androidx.exifinterface.media.ExifInterface
 import java.io.File
 
 object ImageLoader {
-    /**
-     * Đọc ảnh đã thu nhỏ (gần [targetPx]) để không tốn bộ nhớ, và xoay đúng chiều theo EXIF.
-     * Trả về null nếu file không tồn tại hoặc hỏng. Gọi trên luồng nền.
-     */
     fun loadAvatar(path: String, targetPx: Int): Bitmap? = try {
         val file = File(path)
         if (!file.exists() || file.length() == 0L) {

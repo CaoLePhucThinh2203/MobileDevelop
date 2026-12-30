@@ -37,7 +37,6 @@ fun EditContactScreen(
     val operation by viewModel.operation.observeAsState(OperationState.Idle)
 
     var input by rememberSaveable(stateSaver = ContactInputSaver) { mutableStateOf(ContactInput()) }
-    // Chỉ nạp dữ liệu từ database vào form một lần (không ghi đè chữ người dùng đang sửa)
     var initialized by rememberSaveable { mutableStateOf(false) }
     var pendingAvatar by rememberSaveable { mutableStateOf<String?>(null) }
     var errors by remember { mutableStateOf(FormErrors()) }
@@ -68,7 +67,6 @@ fun EditContactScreen(
     }
 
     val cancel = {
-        // Hủy sửa: bỏ ảnh vừa chụp, ảnh cũ trong database giữ nguyên
         viewModel.discardPendingAvatar(pendingAvatar)
         pendingAvatar = null
         onBack()

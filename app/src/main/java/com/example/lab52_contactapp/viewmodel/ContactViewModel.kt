@@ -15,7 +15,6 @@ import com.example.lab52_contactapp.utils.ContactValidator
 import com.example.lab52_contactapp.utils.FormErrors
 import kotlinx.coroutines.launch
 
-/** Chức năng mở rộng: các kiểu sắp xếp danh sách. */
 enum class SortOrder(val label: String) {
     NAME_ASC("Tên A → Z"),
     NAME_DESC("Tên Z → A"),
@@ -24,7 +23,6 @@ enum class SortOrder(val label: String) {
     fun next(): SortOrder = entries[(ordinal + 1) % entries.size]
 }
 
-/** Trạng thái của thao tác ghi (thêm / sửa / xóa) để UI biết khi nào được chuyển màn hình. */
 sealed interface OperationState {
     data object Idle : OperationState
     data object Running : OperationState
@@ -36,8 +34,6 @@ sealed interface OperationState {
 
 class ContactViewModel(private val repository: ContactRepository) : ViewModel() {
 
-    // ---------- Danh sách, tìm kiếm, lọc, sắp xếp ----------
-
     private val _searchQuery = MutableLiveData("")
     val searchQuery: LiveData<String> = _searchQuery
 
@@ -47,15 +43,12 @@ class ContactViewModel(private val repository: ContactRepository) : ViewModel() 
     private val _favoritesOnly = MutableLiveData(false)
     val favoritesOnly: LiveData<Boolean> = _favoritesOnly
 
-    /** Tổng số liên hệ trong database (không phụ thuộc bộ lọc). */
     val totalCount: LiveData<Int> = repository.allContacts.map { it.size }
 
-    /** Kết quả từ Room: toàn bộ danh sách, hoặc truy vấn tìm kiếm có tham số khi ô Search có chữ. */
     private val searched: LiveData<List<Contact>> = _searchQuery.switchMap { query ->
         if (query.isBlank()) repository.allContacts else repository.search(query)
     }
 
-    /** Danh sách hiển thị ở màn Main: kết quả Room + lọc yêu thích + sắp xếp. */
     val contacts: LiveData<List<Contact>> = MediatorLiveData<List<Contact>>().apply {
         fun rebuild() {
             val source = searched.value ?: return
@@ -81,22 +74,15 @@ class ContactViewModel(private val repository: ContactRepository) : ViewModel() 
 
     fun contact(id: Int): LiveData<Contact?> = repository.getById(id)
 
-    // ---------- Thêm / sửa / xóa ----------
-
     private val _operation = MutableLiveData<OperationState>(OperationState.Idle)
     val operation: LiveData<OperationState> = _operation
 
-    /** UI gọi sau khi đã xử lý Success / Error, để không xử lý lại khi xoay màn hình. */
     fun consumeOperation() {
         _operation.value = OperationState.Idle
     }
 
     private val isBusy get() = _operation.value == OperationState.Running
 
-    /**
-     * Kiểm tra rồi thêm liên hệ. Trả về lỗi của form (nếu có).
-     * Chỉ ghi vào database khi hợp lệ, chặn bấm Lưu nhiều lần khi đang ghi.
-     */
     fun addContact(input: ContactInput, avatarPath: String?): FormErrors {
         val errors = ContactValidator.validate(input)
         if (!errors.isValid || isBusy) return errors
@@ -122,10 +108,6 @@ class ContactViewModel(private val repository: ContactRepository) : ViewModel() 
         return errors
     }
 
-    /**
-     * Cập nhật liên hệ [original] (giữ nguyên id và trạng thái yêu thích).
-     * [newAvatarPath] khác null nghĩa là vừa chụp ảnh mới; ảnh cũ chỉ bị xóa sau khi lưu thành công.
-     */
     fun updateContact(original: Contact, input: ContactInput, newAvatarPath: String?): FormErrors {
         val errors = ContactValidator.validate(input)
         if (!errors.isValid || isBusy) return errors
@@ -175,7 +157,6 @@ class ContactViewModel(private val repository: ContactRepository) : ViewModel() 
         viewModelScope.launch { repository.setFavorite(contact.id, !contact.isFavorite) }
     }
 
-    /** Xóa ảnh vừa chụp nhưng không lưu (bấm Back / Hủy ở form). */
     fun discardPendingAvatar(path: String?) {
         if (path == null) return
         viewModelScope.launch { repository.deleteAvatarFile(path) }

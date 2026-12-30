@@ -27,7 +27,6 @@ object Routes {
     fun edit(id: Int) = "edit/$id"
 }
 
-/** ViewModel dùng chung, gắn với navigation graph (không phải với từng màn hình). */
 @Composable
 private fun NavBackStackEntry.sharedContactViewModel(navController: NavHostController): ContactViewModel {
     val graphEntry = remember(this) { navController.getBackStackEntry(Routes.GRAPH) }
@@ -57,7 +56,6 @@ fun ContactNavHost(navController: NavHostController = rememberNavController()) {
                     contactId = id,
                     onBack = { navController.popBackStack() },
                     onEdit = { navController.navigate(Routes.edit(it)) },
-                    // Xóa xong: về thẳng Main
                     onDeleted = { navController.popBackStack(Routes.MAIN, inclusive = false) }
                 )
             }
@@ -66,7 +64,7 @@ fun ContactNavHost(navController: NavHostController = rememberNavController()) {
                 AddContactScreen(
                     viewModel = entry.sharedContactViewModel(navController),
                     onBack = { navController.popBackStack() },
-                    onSaved = { navController.popBackStack() }       // Add -> Main
+                    onSaved = { navController.popBackStack() }
                 )
             }
 
@@ -76,7 +74,7 @@ fun ContactNavHost(navController: NavHostController = rememberNavController()) {
                     viewModel = entry.sharedContactViewModel(navController),
                     contactId = id,
                     onBack = { navController.popBackStack() },
-                    onSaved = { navController.popBackStack() }       // Edit -> Details
+                    onSaved = { navController.popBackStack() }
                 )
             }
         }

@@ -7,12 +7,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
 
-/**
- * Lớp truy cập dữ liệu duy nhất cho UI/ViewModel.
- * - Truy vấn trả về LiveData (Room tự chạy ở luồng nền và báo lại khi bảng thay đổi).
- * - Ghi dữ liệu là hàm suspend (Room chạy trên luồng nền của nó).
- * - Quản lý luôn file ảnh đại diện trong [avatarDir].
- */
 class ContactRepository(
     private val dao: ContactDao,
     private val avatarDir: File
@@ -34,19 +28,12 @@ class ContactRepository(
 
     suspend fun setFavorite(id: Int, favorite: Boolean): Int = dao.setFavorite(id, favorite)
 
-    /** Xóa file ảnh không còn dùng (ảnh cũ sau khi thay, ảnh của liên hệ đã xóa). */
     suspend fun deleteAvatarFile(path: String?) = withContext(Dispatchers.IO) {
         if (path == null) return@withContext
         val file = File(path)
-        // Chỉ xóa file nằm trong thư mục avatars của app
         if (file.parentFile?.canonicalPath == avatarDir.canonicalPath) file.delete()
     }
 
-    /**
-     * Dọn ảnh "mồ côi": file trong avatars/ mà không liên hệ nào dùng
-     * (ví dụ app bị tắt giữa chừng khi đang thêm liên hệ).
-     * Chỉ xóa file cũ hơn [minAgeMillis] để không đụng vào ảnh đang chờ lưu.
-     */
     suspend fun cleanUpUnusedAvatars(minAgeMillis: Long = 60 * 60 * 1000L): Int =
         withContext(Dispatchers.IO) {
             val used = dao.getAvatarPaths().toSet()

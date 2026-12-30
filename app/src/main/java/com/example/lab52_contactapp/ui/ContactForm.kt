@@ -33,10 +33,6 @@ import com.example.lab52_contactapp.ui.theme.AppBlueDark
 import com.example.lab52_contactapp.utils.ContactInput
 import com.example.lab52_contactapp.utils.FormErrors
 
-/**
- * Form Thêm / Sửa liên hệ. Không giữ state riêng: mọi giá trị và sự kiện do màn hình cha truyền vào.
- * [avatarPath] là ảnh đang hiển thị (ảnh vừa chụp, hoặc ảnh cũ trong database).
- */
 @Composable
 fun ContactForm(
     input: ContactInput,
@@ -154,7 +150,6 @@ private fun FormField(
     )
 }
 
-/** Lưu / khôi phục nội dung form khi xoay màn hình (dùng với rememberSaveable). */
 val ContactInputSaver = androidx.compose.runtime.saveable.listSaver<ContactInput, String>(
     save = { listOf(it.fullName, it.phoneNumber, it.email, it.address, it.notes) },
     restore = { ContactInput(it[0], it[1], it[2], it[3], it[4]) }

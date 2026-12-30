@@ -21,7 +21,6 @@ import org.junit.runner.RunWith
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
 
-/** Kiểm thử DAO trên database tạm trong bộ nhớ (không đụng database thật của app). */
 @RunWith(AndroidJUnit4::class)
 class ContactDaoTest {
     @get:Rule val instantTask = InstantTaskExecutorRule()
@@ -31,7 +30,7 @@ class ContactDaoTest {
 
     @Before fun setUp() {
         db = Room.inMemoryDatabaseBuilder(ApplicationProvider.getApplicationContext(), ContactDatabase::class.java)
-            .allowMainThreadQueries() // chỉ dùng trong test
+            .allowMainThreadQueries()
             .build()
         dao = db.contactDao()
     }
@@ -52,14 +51,14 @@ class ContactDaoTest {
         return result as T
     }
 
-    @Test fun insertAndRead_keepsLeadingZero() = runBlocking {          // TC01
+    @Test fun insertAndRead_keepsLeadingZero() = runBlocking {
         val id = dao.insert(Contact(fullName = "Test User", phoneNumber = "0901 234 567")).toInt()
         val saved = dao.getById(id).await()!!
         assertEquals("0901 234 567", saved.phoneNumber)
         assertEquals(1, dao.getAllContacts().await().size)
     }
 
-    @Test fun update_keepsSameId() = runBlocking {                       // TC04
+    @Test fun update_keepsSameId() = runBlocking {
         val id = dao.insert(Contact(fullName = "Old", phoneNumber = "0900000001")).toInt()
         val rows = dao.update(Contact(id = id, fullName = "New", phoneNumber = "0900000002"))
         assertEquals(1, rows)
@@ -69,20 +68,19 @@ class ContactDaoTest {
         assertEquals("New", all[0].fullName)
     }
 
-    @Test fun delete_removesRow() = runBlocking {                        // TC05
+    @Test fun delete_removesRow() = runBlocking {
         val id = dao.insert(Contact(fullName = "Bye", phoneNumber = "0900000003")).toInt()
         dao.delete(dao.getById(id).await()!!)
         assertNull(dao.getById(id).await())
         assertTrue(dao.getAllContacts().await().isEmpty())
     }
 
-    @Test fun search_byNameOrPhone() = runBlocking {                     // TC07, TC08
+    @Test fun search_byNameOrPhone() = runBlocking {
         dao.insert(Contact(fullName = "Alex Nguyen", phoneNumber = "0901 000 101"))
         dao.insert(Contact(fullName = "Linh Pham", phoneNumber = "0902 555 777"))
         assertEquals(listOf("Alex Nguyen"), dao.search("alex", "alex").await().map { it.fullName })
         assertEquals(listOf("Linh Pham"), dao.search("555 7", "5557").await().map { it.fullName })
         assertEquals(listOf("Alex Nguyen"), dao.search("0901000", "0901000").await().map { it.fullName })
-        // Ký tự đặc biệt chỉ là dữ liệu, không phá câu SQL
         assertTrue(dao.search("' OR 1=1 --", "'OR1=1--").await().isEmpty())
     }
 

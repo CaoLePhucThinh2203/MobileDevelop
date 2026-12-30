@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <paths>
-    <!-- Chỉ chia sẻ thư mục filesDir/avatars, không lộ các file khác của app -->
     <files-path
         name="avatars"
         path="avatars/" />

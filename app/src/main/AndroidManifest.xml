@@ -2,12 +2,10 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- Camera không bắt buộc: máy không có camera vẫn cài được app -->
     <uses-feature
         android:name="android.hardware.camera.any"
         android:required="false" />
 
-    <!-- Android 11+: khai báo để tìm được ứng dụng camera, gọi điện, SMS và email -->
     <queries>
         <intent>
             <action android:name="android.media.action.IMAGE_CAPTURE" />
@@ -49,7 +47,6 @@
             </intent-filter>
         </activity>
 
-        <!-- Cấp content:// URI cho app camera ghi ảnh vào filesDir/avatars -->
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"

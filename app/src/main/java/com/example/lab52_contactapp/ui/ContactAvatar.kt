@@ -26,7 +26,6 @@ import com.example.lab52_contactapp.utils.ImageLoader
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
-/** "Alex Nguyen" -> "AN", "linh" -> "L". */
 fun initialsOf(name: String): String {
     val words = name.trim().split(Regex("\\s+")).filter { it.isNotEmpty() }
     return when {
@@ -36,7 +35,6 @@ fun initialsOf(name: String): String {
     }
 }
 
-/** Ảnh tròn: hiện ảnh đã chụp nếu có, không thì hiện chữ cái đầu của tên. */
 @Composable
 fun ContactAvatar(
     name: String,
@@ -46,7 +44,6 @@ fun ContactAvatar(
     placeholder: String? = null
 ) {
     val targetPx = with(LocalDensity.current) { size.roundToPx() }
-    // Đọc file ảnh trên luồng nền, đọc lại khi đường dẫn thay đổi
     val bitmap by produceState<Bitmap?>(initialValue = null, avatarPath, targetPx) {
         value = avatarPath?.let { withContext(Dispatchers.IO) { ImageLoader.loadAvatar(it, targetPx) } }
     }

@@ -23,7 +23,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.lab52_contactapp.ui.theme.AppBlue
 
-/** Thanh tiêu đề xanh dùng chung (cùng kiểu với Lab 3 / Lab 4). */
 @Composable
 fun AppHeader(
     title: String,

@@ -18,7 +18,7 @@ class ContactValidatorTest {
         assertTrue(e.isValid)
     }
 
-    @Test fun emptyName_isError() {   // TC02
+    @Test fun emptyName_isError() {
         val e = ContactValidator.validate(ContactInput("   ", "0901000101"))
         assertEquals(ContactValidator.NAME_REQUIRED, e.fullName)
     }

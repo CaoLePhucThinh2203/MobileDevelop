@@ -24,10 +24,8 @@ import java.util.UUID
 object CameraHelper {
     private const val AVATAR_FOLDER = "avatars"
 
-    /** Thư mục riêng của app: /data/data/<package>/files/avatars (không cần quyền bộ nhớ). */
     fun avatarDir(context: Context): File = File(context.filesDir, AVATAR_FOLDER)
 
-    /** Tạo một file rỗng có tên duy nhất để app camera ghi ảnh vào. */
     @Throws(IOException::class)
     fun createAvatarFile(context: Context): File {
         val dir = avatarDir(context)
@@ -38,7 +36,6 @@ object CameraHelper {
         return file
     }
 
-    /** content:// URI do FileProvider cấp, để app camera có quyền ghi tạm vào file. */
     fun uriFor(context: Context, file: File): Uri =
         FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", file)
 
@@ -46,13 +43,6 @@ object CameraHelper {
         context.packageManager.hasSystemFeature(PackageManager.FEATURE_CAMERA_ANY)
 }
 
-/**
- * Trả về hàm "mở camera".
- * - Đường dẫn file đang chụp giữ bằng rememberSaveable, nên không mất khi Activity bị tạo lại
- *   (xoay màn hình hoặc hệ thống thu hồi bộ nhớ trong lúc mở camera).
- * - Chụp thành công: gọi [onPhotoCaptured] với đường dẫn ảnh mới (chưa lưu vào Room).
- * - Hủy / lỗi: xóa file tạm, ảnh cũ giữ nguyên.
- */
 @Composable
 fun rememberAvatarCamera(onPhotoCaptured: (String) -> Unit): () -> Unit {
     val context = LocalContext.current

@@ -19,7 +19,6 @@ abstract class ContactDatabase : RoomDatabase() {
         @Volatile
         private var INSTANCE: ContactDatabase? = null
 
-        /** Chỉ tạo một instance cho cả app, luôn dùng applicationContext. */
         fun getDatabase(context: Context): ContactDatabase =
             INSTANCE ?: synchronized(this) {
                 INSTANCE ?: Room.databaseBuilder(
@@ -33,10 +32,6 @@ abstract class ContactDatabase : RoomDatabase() {
             }
     }
 
-    /**
-     * Thêm vài liên hệ giả lập (không phải dữ liệu thật) khi database được tạo lần đầu.
-     * Callback này chạy trên luồng mở database (luồng nền của Room), không chạy trên main thread.
-     */
     private object SeedCallback : Callback() {
         override fun onCreate(db: SupportSQLiteDatabase) {
             super.onCreate(db)

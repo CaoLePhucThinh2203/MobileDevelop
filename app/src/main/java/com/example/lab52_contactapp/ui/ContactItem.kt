@@ -24,7 +24,6 @@ import androidx.compose.ui.unit.sp
 import com.example.lab52_contactapp.data.entity.Contact
 import com.example.lab52_contactapp.ui.theme.FavoriteYellow
 
-/** Một dòng trong danh sách liên hệ: avatar, tên, số điện thoại, nút yêu thích. */
 @Composable
 fun ContactItem(
     contact: Contact,

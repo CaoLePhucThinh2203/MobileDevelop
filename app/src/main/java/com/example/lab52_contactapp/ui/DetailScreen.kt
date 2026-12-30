@@ -58,7 +58,6 @@ import com.example.lab52_contactapp.utils.ExternalApps
 import com.example.lab52_contactapp.viewmodel.ContactViewModel
 import com.example.lab52_contactapp.viewmodel.OperationState
 
-/** Bọc kết quả để phân biệt "đang tải" (null) với "không tìm thấy" (Loaded(null)). */
 private data class Loaded(val contact: Contact?)
 
 @Composable
@@ -70,7 +69,6 @@ fun DetailScreen(
     onDeleted: () -> Unit
 ) {
     val context = LocalContext.current
-    // Chỉ nhận ID qua route, rồi quan sát getById(id) trong Room
     val loaded by remember(contactId) { viewModel.contact(contactId).map { Loaded(it) } }
         .observeAsState()
     val operation by viewModel.operation.observeAsState(OperationState.Idle)

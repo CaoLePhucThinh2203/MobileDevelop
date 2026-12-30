@@ -27,19 +27,16 @@ fun AddContactScreen(
     onSaved: () -> Unit
 ) {
     val context = LocalContext.current
-    // State của form được nâng lên màn hình này và giữ qua xoay màn hình
     var input by rememberSaveable(stateSaver = ContactInputSaver) { mutableStateOf(ContactInput()) }
     var pendingAvatar by rememberSaveable { mutableStateOf<String?>(null) }
     var errors by remember { mutableStateOf(FormErrors()) }
     val operation by viewModel.operation.observeAsState(OperationState.Idle)
 
     val takePhoto = rememberAvatarCamera { newPath ->
-        // Chụp lại lần nữa: ảnh chờ trước đó không dùng nữa nên xóa đi
         viewModel.discardPendingAvatar(pendingAvatar)
         pendingAvatar = newPath
     }
 
-    // Chỉ quay về Main khi Room đã lưu xong
     LaunchedEffect(operation) {
         val op = operation
         if (op is OperationState.Success && op.kind == OperationState.Kind.ADDED) {

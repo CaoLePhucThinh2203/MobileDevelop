@@ -37,25 +37,21 @@ android {
     }
 }
 
-// Xuất schema của Room ra thư mục app/schemas (dùng khi cần migration)
 ksp {
     arg("room.schemaLocation", "$projectDir/schemas")
 }
 
 dependencies {
-    // Room (SQLite) + KSP
     implementation(libs.androidx.room.runtime)
     implementation(libs.androidx.room.ktx)
     ksp(libs.androidx.room.compiler)
 
-    // LiveData, ViewModel, Navigation
     implementation(libs.androidx.lifecycle.livedata.ktx)
     implementation(libs.androidx.lifecycle.viewmodel.ktx)
     implementation(libs.androidx.lifecycle.viewmodel.compose)
     implementation(libs.androidx.compose.runtime.livedata)
     implementation(libs.androidx.navigation.compose)
 
-    // Đọc hướng xoay của ảnh chụp
     implementation(libs.androidx.exifinterface)
 
     implementation(platform(libs.androidx.compose.bom))
