@@ -46,7 +46,7 @@ App gồm 4 màn hình **Main**, **Details**, **Add** và **Edit**, chuyển qua
 2. Mở Android Studio → **File → Open** → chọn thư mục vừa tải về (thư mục chứa `settings.gradle.kts`).
 3. Chờ **Gradle Sync** chạy xong. Nếu thanh trên cùng báo "Gradle files have changed", bấm **Sync Now**.
 4. Chọn thiết bị ở thanh công cụ (ví dụ **Medium Phone API 37.0**).
-5. Bấm **Run ▶**. App mở màn hình **Contacts** (dòng phụ của header là `MainScreen`) với 5 liên hệ mẫu.
+5. Bấm **Run**. App mở màn hình **Contacts** (dòng phụ của header là `MainScreen`) với 5 liên hệ mẫu.
 
 ### 1.3 Cách 2: Chạy bằng dòng lệnh
 
