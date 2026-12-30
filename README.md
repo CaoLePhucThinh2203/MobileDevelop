@@ -26,7 +26,7 @@
 | Android Studio | Bản mới, có hỗ trợ Jetpack Compose |
 | JDK | Dùng JDK đi kèm Android Studio |
 | Android SDK | Cài qua SDK Manager của Android Studio |
-| Thiết bị chạy | Máy ảo **Medium Phone API 37.0** (bản đã dùng để demo) hoặc điện thoại Android bật USB debugging |
+| Thiết bị chạy | Máy ảo **Medium Phone API 37.0** (bản đã dùng để chạy thử) hoặc điện thoại Android bật USB debugging |
 | Mạng | Cần mạng ở lần đầu để Gradle tải thư viện |
 | Trình duyệt trên máy ảo | Cần để thử nút mở tài liệu (`ACTION_VIEW`) |
 
