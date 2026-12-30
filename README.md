@@ -333,13 +333,22 @@ Kiểm thử thủ công trên máy ảo **Medium Phone API 37.0**, kèm unit te
 
 ## 5. Bằng chứng Database Inspector
 
-<!-- TODO: chụp bằng Android Studio → View → Tool Windows → App Inspection → Database Inspector,
-     chọn tiến trình com.example.lab52_contactapp → contact_database → contacts.
-     Bật "Live updates" để bảng tự đổi khi thao tác trong app. -->
+Chụp trong Android Studio (**App Inspection → Database Inspector**), tiến trình `com.example.lab52_contactapp`, bảng `contacts` của `contact_database`, bật **Live updates**. Bảng tự đổi ngay khi thao tác trong app, chứng tỏ dữ liệu được ghi thật vào Room.
 
-| Trước khi CRUD | Sau khi thêm | Sau khi sửa | Sau khi xóa |
-|---|---|---|---|
-| ![Trước](screenshots/db-before.png) | ![Sau khi thêm](screenshots/db-after-insert.png) | ![Sau khi sửa](screenshots/db-after-update.png) | ![Sau khi xóa](screenshots/db-after-delete.png) |
+| Bước | Thao tác trong app | Thay đổi trong bảng `contacts` |
+|---|---|---|
+| Trước | Mở app | 5 dòng dữ liệu mẫu (id 1–5) |
+| Thêm | **+** → nhập `Phuc Thinh`, `0912 345 678` → **Add contact** | Thêm dòng **id 6** |
+| Sửa | Details → **Edit contact** → Notes = `Toi` → **Save changes** | Dòng id 6 đổi cột `notes`, **id vẫn là 6** |
+| Xóa | Details → **Delete contact** → **Xóa** | Dòng id 6 biến mất, còn 5 dòng |
+
+| Trước khi CRUD | Sau khi thêm (INSERT) |
+|---|---|
+| ![Trước](screenshots/db-before.png) | ![Sau khi thêm](screenshots/db-after-insert.png) |
+
+| Sau khi sửa (UPDATE) | Sau khi xóa (DELETE) |
+|---|---|
+| ![Sau khi sửa](screenshots/db-after-update.png) | ![Sau khi xóa](screenshots/db-after-delete.png) |
 
 ---
 
